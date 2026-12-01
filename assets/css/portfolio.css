@@ -128,12 +128,19 @@ h1 {
 .portrait {
   align-self:start;
   margin-top:38px}
-.portrait img {
+.portrait-photo {
+  display:block;
   width:250px;
-  height:280px;
-  object-fit:cover;
-  border-radius:10px;
-  background:var(--soft)}
+  height:250px;
+  overflow:hidden;
+  border-radius:50%;
+  flex-shrink:0}
+.portrait img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  /* The source includes a white ring; crop it without altering the photo. */
+  transform:scale(1.54)}
 .portrait figcaption {
   margin-top:15px;
   font-size:12px;
@@ -323,9 +330,9 @@ h1 {
   grid-template-columns:minmax(0,1fr) 180px;
   gap:30px;
   padding:52px 0}
-.portrait img {
+.portrait-photo {
   width:180px;
-  height:210px}
+  height:180px}
 .portrait figcaption {
   font-size:11px}
 .intro {
@@ -370,10 +377,9 @@ nav a {
   display:flex;
   align-items:center;
   gap:16px}
-.portrait img {
-  width:90px;
-  height:90px;
-  border-radius:50%}
+.portrait-photo {
+  width:112px;
+  height:112px}
 .portrait figcaption {
   text-align:left;
   max-width:135px;
@@ -448,9 +454,9 @@ h1 {
   padding:24px 0}
 .publication,.project-card,.education-list article,.timeline li {
   break-inside:avoid}
-.portrait img {
+.portrait-photo {
   width:160px;
-  height:180px}
+  height:160px}
 a {
   color:inherit}
 .publication {
